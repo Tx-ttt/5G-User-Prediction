@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 虚拟环境
+venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 数据文件（太大，不上传到 GitHub）
+data/*.csv
+data/processed/*.pkl
+models/*.pkl
+*.zip
+
+# 操作系统
+.DS_Store
+Thumbs.db

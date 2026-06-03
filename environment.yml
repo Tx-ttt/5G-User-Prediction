@@ -1,0 +1,18 @@
+name: 5g-uid
+channels:
+  - conda-forge  # 改：t - 调整顺序，conda-forge 放前面获取更新版本
+  - defaults
+dependencies:
+  - python=3.10  # 改：t - 保留原内容，Python 版本
+  - pandas  # 改：t - 保留原内容，数据处理核心库
+  - numpy  # 添：t - 显式声明 numpy 依赖
+  - matplotlib  # 改：t - 保留原内容，数据可视化库
+  - seaborn  # 改：t - 保留原内容，统计可视化库
+  - scikit-learn  # 改：t - 保留原内容，机器学习核心库
+  - joblib  # 改：t - 保留原内容，模型保存依赖
+  - lightgbm  # 添：t - LightGBM 模型必需
+  - shap  # 添：t - SHAP 模型解释必需（成员4任务）
+  - optuna  # 添：t - 超参数调优工具
+  - imbalanced-learn  # 添：t - 处理类别不平衡问题
+  - jupyter  # 添：t - Jupyter Notebook 支持
+  - numba  # 添：t - SHAP 的依赖包
