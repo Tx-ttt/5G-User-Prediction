@@ -144,9 +144,9 @@ python predict.py --input data/new_users.csv --output results/predictions.csv
 | Role | Member | Responsibilities |
 |------|--------|-----------------|
 | **组长** | 林思庭 | EDA, LightGBM tuning, Integration, Presentation, Code integration & QA |
-| 成员2 | 赵媛媛 | Preprocessing, Random Forest, PPT |
+| 成员2 | 赵媛媛 | Preprocessing, Random Forest, GitHub |
 | 成员3 | 张家颖 | Logistic Regression, Report |
-| 成员4 | 童鑫 | GitHub, README, CV, SHAP, Error Analysis, CI/CD |
+| 成员4 | 童鑫 | PPT, README, CV, SHAP, Error Analysis, CI/CD |
 
 ---
 
