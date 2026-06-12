@@ -105,7 +105,7 @@ python predict.py --input data/new_users.csv --output results/predictions.csv
 ## 📁 Project Structure
 
 ```
-5g-user-prediction/
+5G-User-Prediction/
 ├── 5G_User_Prediction.ipynb    # Main notebook — full pipeline
 ├── predict.py                  # Inference script for new data
 ├── environment.yml             # Conda environment specification

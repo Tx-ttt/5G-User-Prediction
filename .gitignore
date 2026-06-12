@@ -1,6 +1,7 @@
 # Python
 __pycache__/
 *.py[cod]
+<<<<<<< HEAD
 *.pyo
 *.egg-info/
 dist/
@@ -15,6 +16,16 @@ build/
 .venv/
 venv/
 env/
+=======
+*$py.class
+*.so
+.Python
+
+# 虚拟环境
+venv/
+env/
+ENV/
+>>>>>>> 756a5a329a3ca4da689d59e5b7de3074e22b449a
 
 # IDE
 .idea/
@@ -22,6 +33,7 @@ env/
 *.swp
 *.swo
 
+<<<<<<< HEAD
 # OS
 .DS_Store
 Thumbs.db
@@ -44,3 +56,14 @@ data/train.csv
 !figures/.gitkeep
 !data/.gitkeep
 !results/.gitkeep
+=======
+# 数据文件（太大，不上传到 GitHub）
+data/*.csv
+data/processed/*.pkl
+models/*.pkl
+*.zip
+
+# 操作系统
+.DS_Store
+Thumbs.db
+>>>>>>> 756a5a329a3ca4da689d59e5b7de3074e22b449a
