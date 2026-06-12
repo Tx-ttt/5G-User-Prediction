@@ -27,7 +27,7 @@ env/
 Thumbs.db
 
 # Project-specific — generated outputs (reproducible by running the notebook)
-results/
+results/*
 figures/*.png
 figures/*.csv
 
