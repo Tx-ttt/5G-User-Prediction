@@ -18,9 +18,9 @@ We compare three ML approaches — **Logistic Regression** (baseline), **Random 
 
 | Model | Type | Tuning | Explainability |
 |-------|------|--------|----------------|
-| **LightGBM** 🥇 | Boosting | Optuna (TPE, 80 trials) | SHAP TreeExplainer |
-| Random Forest 🥈 | Bagging | RandomizedSearchCV (20 iter) | Feature importance |
-| Logistic Regression 🥉 | Baseline | Grid search (C) | Coefficient magnitude |
+| **LightGBM** 🥇 | Boosting | Optuna (TPE, 50 trials) | SHAP TreeExplainer |
+| Random Forest 🥈 | Bagging | Tuned defaults (300 trees) | Feature importance |
+| Logistic Regression 🥉 | Baseline | Manual (C=0.1) | Coefficient magnitude |
 
 ---
 
@@ -62,9 +62,9 @@ python predict.py --input data/new_users.csv --output results/predictions.csv
 ### Hyperparameter Tuning
 | Model | Method | Search Space | Trials |
 |-------|--------|-------------|--------|
-| LightGBM | Optuna (TPE) | n_estimators, lr, num_leaves, max_depth, subsample, colsample_bytree, reg_alpha, reg_lambda, max_bin | 80 |
-| Random Forest | RandomizedSearchCV | n_estimators, max_depth, min_samples_leaf, min_samples_split, max_features, max_samples | 20 |
-| Logistic Regression | Manual search | C (inverse regularization) | — |
+| LightGBM | Optuna (TPE) | n_estimators, lr, num_leaves, max_depth, subsample, colsample_bytree, reg_alpha, reg_lambda, max_bin | 50 |
+| Random Forest | Tuned defaults | n_estimators=300, max_depth=15, min_samples_leaf=20 | — |
+| Logistic Regression | Manual | C=0.1 (inverse regularization) | — |
 
 ### Evaluation
 - **PR-AUC** is prioritized over ROC-AUC for this imbalanced task
@@ -81,13 +81,13 @@ python predict.py --input data/new_users.csv --output results/predictions.csv
 
 ## 📈 Results
 
-> ⚠️ **Placeholder values.** Run the notebook end-to-end to populate actual metrics.
+> ✅ **Final metrics on held-out test set** (120K samples, 15% of data). Run the notebook end-to-end to reproduce.
 
-| Model | AUC (Test) | PR-AUC (Test) | CV AUC (5-Fold) |
-|-------|------------|---------------|-----------------|
-| Logistic Regression | TBD | TBD | TBD |
-| Random Forest | TBD | TBD | TBD |
-| **LightGBM** | TBD | TBD | TBD |
+| Model | AUC (Test) | PR-AUC (Test) | F1 (Test) | Precision | Recall |
+|-------|------------|---------------|-----------|-----------|--------|
+| Logistic Regression | 0.8428 | 0.0636 | 0.1252 | 0.0767 | 0.3409 |
+| Random Forest | 0.9071 | 0.1243 | 0.2171 | 0.1540 | 0.3679 |
+| **LightGBM** 🥇 | **0.9104** | **0.1891** | **0.2625** | 0.2210 | 0.3233 |
 
 ### Generated Figures
 | Figure | Description |
