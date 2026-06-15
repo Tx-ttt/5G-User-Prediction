@@ -6,7 +6,7 @@
 [![Optuna](https://img.shields.io/badge/Optuna-4.0+-red.svg)](https://optuna.org/)
 [![SHAP](https://img.shields.io/badge/SHAP-0.45+-purple.svg)](https://shap.readthedocs.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/linsting/5g-user-prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/linsting/5g-user-prediction/actions)
+[![CI](https://github.com/Tx-ttt/5G-User-Prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/Tx-ttt/5G-User-Prediction/actions)
 
 > **Three-model comparison for predicting 5G user adoption from structured tabular data with extreme class imbalance (1.32% positive rate).**
 
@@ -37,7 +37,7 @@ We compare three ML approaches — **Logistic Regression** (baseline), **Random 
 
 ```bash
 # 1. Clone and set up environment
-git clone https://github.com/linsting/5g-user-prediction.git
+git clone https://github.com/Tx-ttt/5G-User-Prediction.git
 cd 5g-user-prediction
 conda env create -f environment.yml
 conda activate 5g-uid

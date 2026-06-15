@@ -14,21 +14,23 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 import lightgbm as lgb
 
-# Add parent dir so we can import shared config
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# Resolve project root relative to this script — works from any CWD
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 from config import CFG
 
 warnings.filterwarnings("ignore")
-os.makedirs("results", exist_ok=True)
-os.makedirs("figures", exist_ok=True)
+os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
+os.makedirs(os.path.join(ROOT, "figures"), exist_ok=True)
 
 # --- Load data ---
 X_train, X_val, X_test, y_train, y_val, y_test = joblib.load(
-    "data/processed_data.pkl"
+    os.path.join(ROOT, "data", "processed_data.pkl")
 )
-X = pd.concat([X_train, X_val, X_test], axis=0)
-y = pd.concat([y_train, y_val, y_test], axis=0)
-scale_pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
+# CV on train+val only — test set must be held out (matches notebook Cell 15)
+X = pd.concat([X_train, X_val], axis=0)
+y = pd.concat([y_train, y_val], axis=0)
+scale_pos_weight = (y == 0).sum() / (y == 1).sum()
 
 # --- Load best LGB params from Optuna study ---
 lgb_params = {
@@ -40,7 +42,7 @@ lgb_params = {
     "verbose": -1,
 }
 
-study_path = "models/lgb_study.pkl"
+study_path = os.path.join(ROOT, "models", "lgb_study.pkl")
 if os.path.exists(study_path):
     study = joblib.load(study_path)
     lgb_params.update(study.best_params)
@@ -104,7 +106,7 @@ cv_df = pd.DataFrame({
     "AUC Std":  [np.std(results["LR"]),  np.std(results["RF"]),  np.std(results["LGB"])],
 })
 print(f"\n{cv_df.to_string(index=False)}")
-cv_df.to_csv("results/cv_results.csv", index=False)
+cv_df.to_csv(os.path.join(ROOT, "results", "cv_results.csv"), index=False)
 
 # --- Boxplot ---
 fig, ax = plt.subplots(figsize=(8, 5))
@@ -116,7 +118,8 @@ ax.set_ylabel("ROC-AUC")
 ax.set_title(f"{CFG['cv_folds']}-Fold Cross-Validation AUC Comparison")
 plt.xticks(rotation=15)
 plt.tight_layout()
-plt.savefig("figures/cv_boxplot.png", dpi=200)
+plt.savefig(os.path.join(ROOT, "figures", "cv_boxplot.png"), dpi=200)
 plt.close()
 
 print("\nSaved: figures/cv_boxplot.png, results/cv_results.csv")
+
