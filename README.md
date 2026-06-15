@@ -75,7 +75,7 @@ python predict.py --input data/new_users.csv --output results/predictions.csv
 ### Probability Calibration
 - Platt scaling (`sigmoid`) for LightGBM & Random Forest
 - Isotonic regression for Logistic Regression
-- **Critical**: `CalibratedClassifierCV(cv="prefit")` — only the calibrator is fitted, the base model trained on 560K samples is preserved
+- **Critical**: `CalibratedClassifierCV(FrozenEstimator(base_model), cv=3)` — wraps the base model with `FrozenEstimator` so only the sigmoid calibrator is fitted across 3 CV folds; the base model trained on 560K samples is preserved
 
 ---
 
@@ -127,7 +127,7 @@ python predict.py --input data/new_users.csv --output results/predictions.csv
 ### Fixed (2026-06-10)
 | Issue | Root Cause | Fix |
 |-------|-----------|-----|
-| LGB model degraded after calibration | `CalibratedClassifierCV(cv=3)` retrained base model on validation subsets (~80K vs 560K samples) | Changed to `cv="prefit"` |
+| LGB model degraded after calibration | `CalibratedClassifierCV(cv=3)` retrained base model on validation subsets (~80K vs 560K samples) | Changed to `FrozenEstimator` + `cv=3` — base model is frozen, only calibrator is fitted |
 | Notebook hangs in SHAP section | `shap.TreeExplainer` received `CalibratedClassifierCV` wrapper instead of raw `LGBMClassifier` | Use `best_model_lgb_raw` |
 | `lgb.plot_importance` errors | Same as above — calibrated wrapper is not a tree model | Use raw model |
 | `predict.py` missing log1p transform | Inference skipped `log(1+x)` on skewed features | Added `apply_preprocessing()` with log1p |
@@ -155,7 +155,7 @@ python predict.py --input data/new_users.csv --output results/predictions.csv
 - All random seeds centralized in `CFG` dictionary (`random_state=42`)
 - `scale_pos_weight` computed from training data — not hardcoded
 - Test set strictly held out — no information leakage
-- `cv="prefit"` for probability calibration — base model preserved
+- `FrozenEstimator` + `cv=3` for probability calibration — base model preserved
 - All random operations seeded (splits, CV, Optuna, RandomizedSearchCV)
 - Fixed preprocessing pipeline with `log(1+x)` transform
 
